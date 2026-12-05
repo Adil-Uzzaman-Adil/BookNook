@@ -25,10 +25,9 @@ app.get("/", (req, res) => res.json({ message: "BookNook API is running" }));
 app.use("/books", booksRoutes);
 app.use("/borrows", borrowsRoutes);
 
-app.use((req, res) => res.status(404).json({ message: "Route not found" }));
 app.use((err, req, res, next) => {
   console.error(err);
-  res.status(500).json({ message: "Server error" });
+  res.status(500).json({ message: "Server error", detail: err.message });
 });
 
 // run a normal server only on your computer, not on Vercel
